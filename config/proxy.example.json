@@ -1,0 +1,45 @@
+{
+  "listen": {
+    "address": "0.0.0.0",
+    "port": 2222,
+    "host_key": "config/ssh_host_ed25519_key",
+    "max_sessions": 2000
+  },
+  "max_line_bytes": 8192,
+  "admin": {
+    "address": "127.0.0.1",
+    "port": 8080,
+    "token": "replace-with-a-long-random-token"
+  },
+  "audit": {
+    "path": "audit/commands.jsonl"
+  },
+  "credential_rpc": {
+    "url": "http://127.0.0.1:9000",
+    "token": "replace-me"
+  },
+  "backends": [
+    {
+      "id": "dev",
+      "host": "10.0.0.20",
+      "port": 22,
+      "username": "ops",
+      "credential_ref": "vault:ssh/dev",
+      "host_key_sha256": "SHA256:replace-with-pinned-fingerprint"
+    }
+  ],
+  "rules": [
+    {
+      "id": "deny-destructive-root",
+      "pattern": "(^|[;&|]\\s*)(rm\\s+-rf\\s+/|mkfs(?:\\.|\\s)|shutdown\\s|reboot(?:\\s|$))",
+      "action": "deny",
+      "message": "命令已被安全策略阻止"
+    },
+    {
+      "id": "warn-privilege",
+      "pattern": "(^|\\s)sudo(\\s|$)",
+      "action": "warn",
+      "message": "告警：正在执行提权命令"
+    }
+  ]
+}

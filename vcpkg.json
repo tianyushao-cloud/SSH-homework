@@ -1,0 +1,10 @@
+{
+  "name": "ssh-guardian",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "cpp-httplib",
+    "libssh",
+    "nlohmann-json"
+  ]
+}
+
